@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/api/auth/(.*)",
+      "destination": "/api/index.ts"
+    },
+    {
+      "source": "/api/gemini/analyze",
+      "destination": "/api/gemini.py"
+    },
+    {
+      "source": "/api/gemini/class_analysis",
+      "destination": "/api/gemini.py"
+    },
+    {
+      "source": "/api/gemini/detect_early_pattern",
+      "destination": "/api/gemini.py"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.ts"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/api/index.ts"
+    }
+  ],
+  "functions": {
+    "api/gemini.py": {
+      "runtime": "python3.11",
+      "memory": 1024,
+      "maxDuration": 10
+    },
+    "api/index.ts": {
+      "runtime": "nodejs18.x"
+    }
+  },
+  "outputDirectory": "dist",
+  "env": {
+    "PYTHON_VERSION": "3.11.x"
+  }
+}
